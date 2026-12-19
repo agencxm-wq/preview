@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена | Покер в Москве</title>
+    <meta name="description" content="Запрашиваемая страница не найдена. Вернитесь на главную.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #2d2d2d;
+            --color-gold: #c9a961;
+            --color-gold-light: #f4e5c2;
+            --color-green-dark: #0f1f1a;
+            --color-white: #ffffff;
+            --font-primary: 'Open Sans', sans-serif;
+            --font-heading: 'Ubuntu', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-primary) 100%);
+            color: var(--color-white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .error-code {
+            font-family: var(--font-heading);
+            font-size: 180px;
+            font-weight: 700;
+            color: var(--color-gold);
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(201, 169, 97, 0.3);
+            position: relative;
+        }
+
+        .error-code::after {
+            content: '¦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px;
+            opacity: 0.1;
+            color: var(--color-gold);
+            z-index: -1;
+        }
+
+        .error-title {
+            font-family: var(--font-heading);
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--color-gold-light);
+        }
+
+        .error-text {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .error-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .btn--gold {
+            background-color: var(--color-gold);
+            color: var(--color-primary);
+        }
+
+        .btn--gold:hover {
+            background-color: var(--color-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.4);
+        }
+
+        .btn--outline {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-gold);
+        }
+
+        .btn--outline:hover {
+            background-color: var(--color-gold);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .error-footer {
+            margin-top: 60px;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        .error-footer a {
+            color: var(--color-gold);
+            text-decoration: none;
+        }
+
+        .error-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Card suit decoration */
+        .suits {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .suit {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.03;
+            color: var(--color-gold);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .suit:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .suit:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; }
+        .suit:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 6s; }
+        .suit:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 9s; }
+        .suit:nth-child(5) { top: 50%; left: 5%; animation-delay: 12s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 120px;
+            }
+            
+            .error-code::after {
+                font-size: 140px;
+            }
+            
+            .error-title {
+                font-size: 28px;
+            }
+            
+            .error-text {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 80px;
+            }
+            
+            .error-code::after {
+                font-size: 100px;
+            }
+            
+            .error-title {
+                font-size: 24px;
+            }
+            
+            .error-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decoration -->
+    <div class="suits">
+        <div class="suit">¦</div>
+        <div class="suit">¦</div>
+        <div class="suit">¦</div>
+        <div class="suit">¦</div>
+        <div class="suit">¦</div>
+    </div>
+
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Страница не найдена</h1>
+        <p class="error-text">
+            Похоже, вы сблeфовали не туда. Эта страница не существует или была перемещена. 
+            Но не переживайте — в покере, как и в жизни, всегда можно сделать правильный ход.
+        </p>
+        
+        <div class="error-buttons">
+            <a href="index.html" class="btn btn--gold">Вернуться на главную</a>
+            <a href="https://wa.me/79264057577" class="btn btn--outline" target="_blank">Написать в WhatsApp</a>
+        </div>
+        
+        <div class="error-footer">
+            <p>Если вы считаете, что это ошибка — <a href="https://wa.me/79264057577" target="_blank">сообщите нам</a></p>
+            <p style="margin-top: 10px;">&copy; 2024 Покер в Москве. Все права защищены.</p>
+        </div>
+    </div>
+</body>
+</html>
